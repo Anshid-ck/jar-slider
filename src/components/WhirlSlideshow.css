@@ -1,0 +1,80 @@
+.whirl {
+  padding: clamp(32px, 6vw, 72px) 0 clamp(40px, 6vw, 80px);
+  overflow: hidden;
+  color: #b45a14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.whirl__stage {
+  position: relative;
+  width: 100%;
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+
+.whirl__stage.is-dragging {
+  cursor: grabbing;
+}
+
+.whirl__stage:focus-visible {
+  outline: 2px solid #b45a14;
+  outline-offset: -6px;
+}
+
+.whirl__ring {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.whirl__card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  overflow: hidden;
+  background: #e9d9c8;
+  will-change: transform, opacity, filter;
+  box-shadow: 0 22px 50px -26px rgba(90, 40, 10, .55);
+  backface-visibility: hidden;
+}
+
+.whirl__card img {
+  position: absolute;
+  top: 0;
+  left: -8%;
+  width: 116%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.whirl__shade {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.whirl__arc {
+  display: block;
+  margin-top: 4px;
+  cursor: pointer;
+  touch-action: none;
+  color: #b45a14;
+  overflow: visible;
+}
+
+.whirl__arc:focus-visible {
+  outline: 2px solid #b45a14;
+  outline-offset: 4px;
+  border-radius: 8px;
+}

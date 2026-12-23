@@ -1,0 +1,31 @@
+.cc { overflow-x: clip; /* 3D side cards may swing past the viewport edge: clip them instead of widening the page */ width: 100%; display: flex; flex-direction: column; align-items: center; gap: 1rem; color: #b45a14; }
+.cc__stage { position: relative; width: 100%; max-width: 1400px; margin: 0 auto; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline: none; overflow: visible; }
+.cc__stage.is-dragging { cursor: grabbing; }
+.cc__stage:focus-visible { outline: 2px solid #b45a14; outline-offset: 4px; }
+.cc__ring { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; } /* the ring is coplanar with the centre card and would swallow its clicks */
+/* soft light that follows the cursor across the whole stage */
+.cc__cursor { position: absolute; left: var(--gx, 50%); top: var(--gy, 50%); width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; pointer-events: none; z-index: 0;
+  background: radial-gradient(circle, rgba(var(--cc-glow), .28), transparent 65%); opacity: 0; transition: opacity .4s; }
+.cc__stage:hover .cc__cursor { opacity: 1; }
+.cc__card { position: absolute; left: 50%; top: 50%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 1rem 1rem 1.1rem; overflow: hidden;
+  border-radius: var(--cc-radius); text-decoration: none; color: inherit; will-change: transform, opacity, filter; backface-visibility: hidden;
+  background: linear-gradient(160deg, var(--cc-from), var(--cc-to));
+  border: 1px solid rgba(var(--cc-glow), .35);
+  box-shadow: 0 40px var(--cc-shadow-blur) -24px rgba(70, 30, 8, var(--cc-shadow-a)), 0 0 0 1px rgba(255, 255, 255, .25) inset; transition: box-shadow .4s, border-color .4s; }
+.cc__card.is-active { border-color: rgba(var(--cc-glow), calc(var(--cc-glow-a) + .2)); box-shadow: 0 50px var(--cc-shadow-blur) -22px rgba(70, 30, 8, var(--cc-shadow-a)), 0 0 38px -4px rgba(var(--cc-glow), var(--cc-glow-a)), 0 0 0 1px rgba(255, 255, 255, .35) inset; }
+.cc__card:focus-visible { outline: 2px solid #b45a14; outline-offset: 3px; }
+/* mouse-tracking glow inside each card */
+.cc__spot { position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--cc-glow), .5), transparent 60%); mix-blend-mode: soft-light; }
+.cc__card:hover .cc__spot { opacity: 1; }
+.cc__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; pointer-events: none; }
+.cc__jar { position: relative; z-index: 2; display: block; flex: 1; width: 100%; min-height: 0; margin-bottom: .6rem; transition: transform .5s cubic-bezier(.22, 1, .36, 1); }
+.cc__card:hover .cc__jar { transform: translateY(-6px) scale(1.04); }
+.cc__jar img, .cc__jar canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; max-height: none; margin: 0; }
+.cc__jar img { filter: drop-shadow(0 14px 14px rgba(60, 30, 10, .22)); }
+.cc__name { position: relative; z-index: 2; font-weight: 700; font-size: clamp(.95rem, 1.5vw, 1.15rem); text-align: center; line-height: 1.2; }
+.cc__nav { display: flex; align-items: center; gap: 1.2rem; margin-top: .4rem; }
+.cc__btn { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid currentColor; background: transparent; color: inherit; font-size: 1.2rem; cursor: pointer; transition: background .25s, color .25s; }
+.cc__btn:hover, .cc__btn:focus-visible { background: #b45a14; color: #e6d3b3; }
+.cc__count { font: 600 .9rem system-ui, sans-serif; letter-spacing: .12em; min-width: 4.5em; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .cc__jar, .cc__card { transition: none; } }

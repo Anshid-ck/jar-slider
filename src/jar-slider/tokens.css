@@ -1,0 +1,18 @@
+:root {
+  --app-height: 100vh;
+  --color-white: #ffffff;
+  --color-orange: #e8661c;
+  --color-border: #1f2a24;
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --text-small: 14px;
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@supports (height: 100dvh) {
+  :root { --app-height: 100dvh; }
+}
+
+.visually-hidden {
+  border: 0; clip: rect(0 0 0 0); height: 1px; margin: -1px; overflow: hidden;
+  padding: 0; position: absolute; white-space: nowrap; width: 1px;
+}

@@ -1,0 +1,328 @@
+/* JarSlider.css */
+
+.jar-slider.is-flying-out > * {
+    opacity: 0; /* Fade child elements out. */
+    pointer-events: none; /* Prevent clicks while flying out. */
+    scale: 0.94; /* Slightly shrink child elements. */
+    transition:
+        opacity 0.42s var(--ease-soft),
+        scale 0.42s var(--ease-soft); /* Animate opacity and scale. */
+}
+
+/*
+   2. MAIN SLIDER CONTAINER
+   The full-screen area that contains the 3D jar carousel.
+    */
+
+.jar-slider {
+    background: #e6d3b3; /* Warm hero background (layer 1). */
+    height: var(--app-height); /* Use the app's available height. */
+    isolation: isolate; /* Create a separate stacking context. */
+    min-height: var(--app-height); /* Prevent the slider becoming shorter. */
+    overflow: hidden; /* Hide content outside the slider. */
+    position: relative; /* Anchor absolutely positioned children. */
+    width: 100%; /* Fill the available width. */
+
+    /* Initial values used by the slider's animation system. */
+    --jar-circle-rotation: 0deg; /* Rotation of the circular badge. */
+    --jar-marquee-top: 55%; /* Vertical position of the jar track. */
+    --jar-marquee-w: 100vw; /* Width of the moving track. */
+    --jar-marquee-h: 560px; /* Height of the moving track. */
+    --jar-marquee-angle: 10deg; /* Diagonal angle of the track. */
+    --jar-item-w: 200px; /* Default jar item width. */
+    --jar-item-h: 320px; /* Default jar item height. */
+    --jar-shape-intro-opacity: 0; /* Starting opacity of background shape. */
+    --jar-shape-intro-y: 24px; /* Starting vertical offset of background shape. */
+    --jar-badge-intro-opacity: 0; /* Starting opacity of badge. */
+    --jar-badge-intro-y: 12px; /* Starting vertical offset of badge. */
+    --jar-badge-intro-rotation: -18deg; /* Starting badge rotation. */
+    --jar-parallax-x: 0; /* Horizontal pointer parallax value. */
+    --jar-parallax-y: 0; /* Vertical pointer parallax value. */
+}
+
+/* =========================================================
+   3. DECORATIVE BACKGROUND SHAPE
+   ========================================================= */
+
+.jar-slider__shape-layer {
+    inset: auto 50% 0; /* Anchor at bottom center. */
+    opacity: var(--jar-shape-intro-opacity); /* Read animated opacity. */
+    pointer-events: none; /* Do not intercept mouse or touch input. */
+    position: absolute; /* Position independently inside the slider. */
+    transform: translate3d(
+        calc(-50% + var(--jar-parallax-x) * -14px),
+        calc(
+            var(--jar-shape-intro-y) +
+            max(0px, var(--jar-parallax-y) * -10px)
+        ),
+        0
+    ); /* Center the shape and apply intro/parallax movement. */
+    transform-origin: center bottom; /* Transform relative to bottom center. */
+    width: clamp(750px, 80vw, 9999px); /* Responsive width with minimum and maximum. */
+    z-index: 1; /* Place behind the slider items and overlay. */
+}
+
+.jar-slider__shape-image {
+    transform: scale(0.96); /* Slightly reduce the image size. */
+    transform-origin: center bottom; /* Scale from the bottom center. */
+    width: 100%; /* Fill the shape layer. */
+}
+
+/* =========================================================
+   4. CIRCULAR BADGE / ARTWORK
+   ========================================================= */
+
+.jar-slider__badge {
+    aspect-ratio: 1; /* Keep the badge square. */
+    opacity: var(--jar-badge-intro-opacity); /* Use animated intro opacity. */
+    position: absolute; /* Position over the slider. */
+    top: 20%; /* Place it 20% from the top. */
+    transform: translate3d(
+        calc(
+            var(--jar-badge-shift-x, 0%) +
+            var(--jar-parallax-x) * -10px
+        ),
+        calc(
+            var(--jar-badge-intro-y) +
+            var(--jar-parallax-y) * -8px
+        ),
+        0
+    ) rotate(
+        calc(
+            var(--jar-circle-rotation) +
+            var(--jar-badge-intro-rotation)
+        )
+    ); /* Combine position, parallax, and rotation. */
+    transform-origin: center; /* Rotate around its center. */
+    width: 90%; /* Default badge width. */
+}
+
+/* Center the artwork-style badge. */
+.jar-slider__badge--artwork {
+    left: 50%; /* Start at the horizontal center. */
+    width: 80%; /* Artwork badge width. */
+    --jar-badge-shift-x: -52%; /* Shift artwork back to the center. */
+}
+
+/* Make the artwork fill its badge container. */
+.jar-slider__badge-artwork {
+    height: 100%;
+    width: 100%;
+}
+
+/* =========================================================
+   5. OVERLAY AND CALL-TO-ACTION BUTTON
+   ========================================================= */
+
+.jar-slider__overlay {
+    display: grid; /* Use grid to center the overlay content. */
+    inset: 0; /* Stretch across all four edges of the slider. */
+    padding-bottom: clamp(48px, 8vw, 106px); /* Add responsive bottom spacing. */
+    place-items: center; /* Center the overlay content horizontally and vertically. */
+    pointer-events: none; /* Overlay itself does not block slider interaction. */
+    position: absolute; /* Layer over the slider. */
+    z-index: 3; /* Place above the shape and jar track. */
+}
+
+.jar-slider__cta {
+    align-items: center; /* Center button content vertically. */
+    background: var(--color-white); /* White button background. */
+    border-radius: 999px; /* Make the button pill-shaped or circular. */
+    box-shadow: 0 18px 38px color-mix(
+        in srgb,
+        var(--color-border) 16%,
+        transparent
+    ); /* Soft shadow below the button. */
+    color: var(--color-orange); /* Orange button text or icon. */
+    display: inline-flex; /* Keep content centered using Flexbox. */
+    justify-content: center; /* Center button content horizontally. */
+    min-height: clamp(94px, 8vw, 112px); /* Responsive minimum height. */
+    min-width: clamp(94px, 8vw, 112px); /* Responsive minimum width. */
+    padding: 18px; /* Inner spacing. */
+    pointer-events: auto; /* Allow the button itself to be clicked. */
+}
+
+
+/* =========================================================
+   6. INSTRUCTION / PROMPT TEXT
+   ========================================================= */
+
+.jar-slider__prompt {
+    bottom: 30px; /* Position 30px above the bottom edge. */
+    color: var(--color-border); /* Dark text: white was unreadable on the cream background. */
+    font-family: var(--font-serif); /* Use the serif font. */
+    font-size: calc(var(--text-small) - 1px); /* Slightly smaller than small text. */
+    letter-spacing: 0.1em; /* Add spacing between letters. */
+    opacity: 0; /* Hidden before the ready state. */
+    position: absolute; /* Position relative to the slider. */
+    text-align: center; /* Center the prompt text. */
+    text-transform: uppercase; /* Convert text to uppercase. */
+    transform: translate3d(0, 28px, 0); /* Start 28px lower. */
+    transition:
+        opacity 0.9s var(--ease-premium) 0.18s,
+        transform 0.9s var(--ease-premium) 0.18s; /* Animate its entrance. */
+    width: 100%; /* Span the slider width. */
+}
+
+/* Visible state after the slider is ready. */
+.jar-slider__prompt.is-ready {
+    opacity: 1; /* Fade the prompt in. */
+    transform: translateZ(0); /* Move it to its normal position. */
+}
+
+
+/* =========================================================
+   7. DRAGGABLE SLIDER WRAPPER
+   ========================================================= */
+
+.jar-slider__wrapper {
+    cursor: grab; /* Show that the slider can be dragged. */
+    inset: 0; /* Cover the complete slider area. */
+    overflow: hidden; /* Clip moving content outside the wrapper. */
+    position: absolute; /* Position over the slider background. */
+    touch-action: pan-y; /* Horizontal drags go to JS; vertical swipes still scroll the page. */
+    z-index: 2; /* Above the background shape. */
+}
+
+/* Change the cursor while the user is dragging. */
+.jar-slider__wrapper:active {
+    cursor: grabbing;
+}
+
+
+/* =========================================================
+   8. MARQUEE AND TRACK
+   The angled horizontal area through which jars move.
+   ========================================================= */
+
+.jar-slider__marquee {
+    height: var(--jar-marquee-h); /* Use configured track height. */
+    left: 50%; /* Position its left edge at the horizontal center. */
+    position: absolute; /* Allow precise placement. */
+    top: var(--jar-marquee-top); /* Use configured vertical position. */
+    transform: translate(-50%, -50%) rotate(
+        var(--jar-marquee-angle)
+    ); /* Center and rotate the track. */
+    width: var(--jar-marquee-w); /* Use configured track width. */
+}
+
+.jar-slider__track {
+    height: 100%; /* Fill the marquee height. */
+    position: relative; /* Anchor individual jar items. */
+    width: 100%; /* Fill the marquee width. */
+}
+
+
+/* =========================================================
+   9. JAR ITEMS
+   ========================================================= */
+
+/* Keep jar items hidden until the slider is initialized. */
+.jar-slider[data-jar-slider-ready="false"]
+.jar-slider__item {
+    opacity: 0;
+}
+
+/* Individual jar item positioning and animation hints. */
+.jar-slider__item {
+    cursor: pointer; /* Indicate that each jar can be selected. */
+    height: var(--jar-item-h); /* Configured jar height. */
+    left: 0; /* Initial horizontal anchor; JavaScript can transform it. */
+    margin-top: calc(var(--jar-item-h) / -2); /* Center vertically around top: 50%. */
+    pointer-events: auto; /* Allow the jar item to receive clicks. */
+    position: absolute; /* Position each jar independently. */
+    top: 50%; /* Place its vertical anchor at the track center. */
+    width: var(--jar-item-w); /* Configured jar width. */
+    will-change: transform, opacity, filter; /* Hint properties likely to animate. */
+}
+
+/* Remove default link styling when a jar item is an anchor. */
+a.jar-slider__item {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Make jar images and canvases fill each item. */
+.jar-slider__item canvas,
+.jar-slider__item img {
+    height: 100%; /* Fill item height. */
+    inset: 0; /* Stretch to all edges. */
+    pointer-events: none; /* Let pointer events reach the item beneath. */
+    position: absolute; /* Overlay image/canvas inside the jar item. */
+    -webkit-user-select: none; /* Prevent selection in WebKit browsers. */
+    -moz-user-select: none; /* Prevent selection in Firefox. */
+    user-select: none; /* Prevent image/canvas selection. */
+    width: 100%; /* Fill item width. */
+}
+
+
+/* =========================================================
+   10. TABLET RESPONSIVE STYLES — 1024px AND BELOW
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    .jar-slider {
+        --jar-marquee-top: 43%; /* Move the jar track higher on tablets. */
+    }
+}
+
+
+/* =========================================================
+   11. MOBILE RESPONSIVE STYLES — 480px AND BELOW
+   ========================================================= */
+
+@media (max-width: 480px) {
+    .jar-slider {
+        --jar-marquee-top: 45%; /* Set mobile track vertical position. */
+        --jar-item-w: 24.33vw; /* Jar width scales with viewport width. */
+        --jar-item-h: 36.5vw; /* Jar height scales with viewport width. */
+    }
+
+    .jar-slider__shape-layer {
+        width: 120vw; /* Make the background shape wider than the screen. */
+    }
+
+    .jar-slider__badge {
+        left: -10%; /* Shift the default badge left. */
+        width: 84%; /* Reduce badge width on mobile. */
+    }
+
+    .jar-slider__badge--artwork {
+        left: 50%; /* Center the artwork badge again. */
+        width: 72%; /* Use a smaller artwork width. */
+    }
+
+    .jar-slider__cta {
+        min-height: 84px; /* Set mobile button minimum height. */
+        min-width: 84px; /* Set mobile button minimum width. */
+    }
+
+    .jar-slider__prompt {
+        font-size: calc(var(--text-small) - 1px); /* Keep prompt text compact. */
+        max-width: calc(100vw - 32px); /* Leave 16px space on each side. */
+    }
+}
+
+
+/* =========================================================
+   0. SCROLL TRACK (sticky hero) - scroll drives the jars
+   ========================================================= */
+.jar-hero { height: 320vh; position: relative; background: #e6d3b3; /* brand cream: what the hero fades into at the end of its scroll */ }
+.jar-hero__sticky { height: var(--app-height); position: sticky; top: 0; will-change: opacity, transform; }
+/* loop mode: no scroll track, the wheel spins the jars */
+.jar-hero--loop { height: var(--app-height); }
+/* Short landscape screens: size the jars by height so they clear the header and the scroll prompt. */
+@media (max-height: 520px) and (orientation: landscape) {
+    .jar-slider { --jar-marquee-top: 54%; --jar-item-h: 50vh; --jar-item-w: 33vh; }
+}
+
+@media (prefers-reduced-motion: reduce) { .jar-hero { height: auto; } .jar-hero__sticky { position: relative; } }
+
+/* Typography layer: big brand wordmark behind the jars + intro line. */
+.jar-slider__type { align-items: center; display: flex; flex-direction: column; inset: 0 0 auto; padding-top: clamp(84px, 12vh, 130px); pointer-events: none; position: absolute; z-index: 0; }
+.jar-slider__intro { color: var(--color-border); font-family: var(--font-serif); font-size: clamp(14px, 1.6vw, 20px); letter-spacing: 0.04em; margin: 0 0 0.4rem; max-width: 32ch; opacity: 0.75; text-align: center; }
+.jar-slider__brand { color: var(--color-orange); font-family: var(--font-serif); font-size: clamp(4.5rem, 21vw, 22rem); letter-spacing: -0.03em; line-height: 0.9; opacity: 0.2; text-align: center; white-space: nowrap; }
+
+/* Lighting: soft ground shadow + glass-like drop shadow under every jar. */
+.jar-slider__item::after { background: radial-gradient(closest-side, rgba(60, 30, 10, 0.3), transparent); bottom: -2%; content: ""; height: 7%; left: 12%; pointer-events: none; position: absolute; width: 76%; z-index: -1; }
+.jar-slider__item img { filter: drop-shadow(0 18px 18px rgba(60, 30, 10, 0.16)); }

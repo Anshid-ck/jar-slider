@@ -1,0 +1,155 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* dark roasted-chocolate backdrop so the nuts glow */
+  background: radial-gradient(ellipse at 50% 42%, #3a2116 0%, #1d100a 62%, #120a06 100%);
+  color: #fbeed9;
+}
+
+/* Falling layers */
+
+.preloader__falling {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.preloader__falling.is-behind { z-index: 1; }
+.preloader__falling.is-front  { z-index: 3; }
+
+.nut {
+  position: absolute;
+  top: calc(var(--size) * -1);
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  will-change: transform;
+  animation: nut-fall var(--dur) linear var(--delay) infinite;
+}
+
+.nut svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* depth: far = soft + dim, near = sharp + heavy shadow */
+.nut--back {
+  opacity: 0.5;
+  filter: blur(2.5px);
+}
+
+.nut--mid {
+  opacity: 0.95;
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.45));
+}
+
+.nut--front {
+  filter: drop-shadow(0 28px 26px rgba(0, 0, 0, 0.55));
+}
+
+@keyframes nut-fall {
+  from {
+    transform: translate3d(0, 0, 0) rotate(var(--r0));
+  }
+  to {
+    transform: translate3d(var(--drift), calc(100vh + var(--size)), 0)
+      rotate(calc(var(--r0) + var(--spin)));
+  }
+}
+
+/* Brand */
+
+.preloader__content {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+
+  padding: 24px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.preloader__wordwrap {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.12em;
+}
+
+.preloader__paint {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 2%;
+  width: 108%;
+  height: 52%;
+  z-index: 0;
+}
+
+.preloader__word {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(4rem, 13vw, 10rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  color: #fff6e8;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+}
+
+.preloader__tagline {
+  margin: 0;
+  max-width: 300px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.5;
+  color: #d9b98a;
+}
+
+.preloader__bar {
+  width: min(220px, 50vw);
+  height: 3px;
+  margin-top: 6px;
+  background: rgba(251, 238, 217, 0.16);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.preloader__bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #e8661c;
+  transform-origin: left;
+}
+
+@media (max-width: 480px) {
+  .preloader__word { font-size: clamp(3.6rem, 18vw, 5.5rem); }
+  .preloader__tagline { font-size: 14px; }
+
+  /* keep the big nuts big, but not wall-to-wall on phones */
+  .nut--front { --size: 230px !important; }
+  .nut--mid   { --size: 150px !important; }
+  .nut--back  { --size: 90px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader__falling { display: none; }
+}

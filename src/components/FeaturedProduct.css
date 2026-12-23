@@ -1,0 +1,110 @@
+.feat {
+    position: relative;
+    height: 100vh;
+    min-height: 560px;
+    overflow: hidden;
+    background: var(--feat-bg, #E5EBD2);
+}
+
+/* Title sits in the middle of the screen, behind the jar. */
+.feat__title {
+    position: absolute;
+    top: 44%;
+    left: 0;
+    right: 0;
+    margin: -.45em 0 0;
+    text-align: center;
+    font-size: clamp(3rem, 15vw, 13rem);
+    line-height: .9;
+    text-transform: uppercase;
+    letter-spacing: -.03em;
+    color: inherit;
+    z-index: 1;
+}
+
+/* Big jar, centred over the title. height is capped by width so it never gets squashed on phones. */
+.feat__pos {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 44%;
+    height: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+.feat__jar {
+    position: relative;
+    flex: none;
+    height: min(68vh, 88vw); /* width cap keeps the tilted jar inside narrow screens (jarFlight.js uses the same numbers) */
+    aspect-ratio: 1110 / 1417;
+    transform: rotate(-7deg);
+    will-change: transform;
+    filter: drop-shadow(0 28px 28px rgba(60, 30, 10, .28));
+}
+
+.feat__jar img,
+.feat__jar canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.feat__side {
+    position: absolute;
+    bottom: 8%;
+    z-index: 3;
+    margin: 0;
+    font: 700 1.2rem  system-ui, sans-serif;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.feat__side--l {
+    left: clamp(1rem, 4vw, 3rem);
+}
+
+.feat__side--r {
+    right: clamp(1rem, 4vw, 3rem);
+}
+
+.feat__text {
+    position: absolute;
+    bottom: 4%;
+    left: 50%;
+    translate: -50% 0;
+    z-index: 3;
+    width: min(90vw, 420px);
+    text-align: center;
+}
+
+.feat__text p {
+    margin: 0;
+}
+
+@media (max-width: 760px) {
+    .feat__side {
+        bottom: 20%;
+    }
+
+    .feat__text {
+        bottom: 4%;
+    }
+}
+
+/* narrow phones: keep the two side words apart */
+@media (max-width: 760px) { .feat__side { font-size: 1rem; letter-spacing: .08em; } }
+@media (max-width: 380px) { .feat__side { font-size: .8rem; letter-spacing: .05em; } .feat__side--l { left: .75rem; } .feat__side--r { right: .75rem; } }
+
+/* landscape phones: the scene scales with the screen height instead of keeping a 560px minimum */
+@media (max-height: 520px) {
+    .feat { min-height: 0; }
+    .feat__side { display: none; }
+    .feat__text { bottom: 3%; }
+}

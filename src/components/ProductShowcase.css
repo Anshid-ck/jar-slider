@@ -1,0 +1,22 @@
+.showcase { padding: clamp(3rem, 8vw, 6rem) 0 clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 4rem); background: #e6d3b3; overflow: hidden; }
+.showcase__head { display: flex; align-items: flex-end; justify-content: space-between; padding-right: clamp(1.25rem, 5vw, 4rem); margin-bottom: 2rem; }
+.showcase__head h2 { margin: 0; font-size: clamp(2rem, 5vw, 3.6rem); }
+.showcase__arrows { display: flex; gap: .6rem; }
+.showcase__arrows button { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #1f2a24; background: transparent; color: #1f2a24; font-size: 1.2rem; cursor: pointer; transition: background .3s, color .3s, opacity .3s; }
+.showcase__arrows button:hover:not(:disabled) { background: #1f2a24; color: #fff; }
+.showcase__arrows button:disabled { opacity: .3; cursor: default; }
+
+.showcase__track { display: flex; gap: 1.5rem; margin: 0; padding: 0 clamp(1.25rem, 5vw, 4rem) 1rem 0; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.showcase__track::-webkit-scrollbar { display: none; }
+.showcase__item { flex: 0 0 clamp(250px, 30vw, 380px); scroll-snap-align: start; }
+
+.showcase__card { position: relative; display: flex; flex-direction: column; height: 100%; padding: 1.5rem; border-radius: 22px; background: var(--card-bg, #f6d9d3); text-decoration: none; color: #1f2a24; overflow: hidden; transition: transform .5s var(--ease-premium, ease), box-shadow .5s; }
+.showcase__card:hover, .showcase__card:focus-visible { transform: translateY(-8px); box-shadow: 0 24px 40px rgba(31, 42, 36, .15); }
+.showcase__jar { display: block; aspect-ratio: 2 / 3; margin-bottom: 1rem; }
+.showcase__jar img { width: 100%; height: 100%; object-fit: contain; transition: transform .6s var(--ease-premium, ease); filter: drop-shadow(0 16px 14px rgba(60, 30, 10, .18)); }
+.showcase__card:hover .showcase__jar img { transform: scale(1.07) rotate(-3deg); }
+.showcase__name { font: 700 1.3rem/1.2 Georgia, serif; }
+.showcase__note { margin-top: .3rem; opacity: .75; }
+.showcase__more { margin-top: 1rem; font: 600 .8rem var(--font-sans, Arial, sans-serif); letter-spacing: .12em; text-transform: uppercase; color: #e8661c; transform: translateX(-6px); opacity: 0; transition: transform .4s, opacity .4s; }
+.showcase__card:hover .showcase__more, .showcase__card:focus-visible .showcase__more { transform: none; opacity: 1; }
+@media (hover: none) { .showcase__more { opacity: 1; transform: none; } }

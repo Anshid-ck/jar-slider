@@ -1,0 +1,54 @@
+/* Minimal bar: logo + "Menu" toggle. Navigation lives in a full-screen overlay. */
+.site-header { position: fixed; inset: 0 0 auto; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: .9rem clamp(1rem, 3vw, 2.5rem); font-family: var(--font-sans, Arial, sans-serif); }
+/* The blurred bar lives on a pseudo-element: backdrop-filter on the header itself would
+   become the containing block of the fixed overlay and break it. */
+.site-header::before { content: ""; position: absolute; inset: 0; z-index: 0; background: rgba(230, 211, 179, .88); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(31, 42, 36, .06); opacity: 0; transition: opacity .35s var(--ease-soft, ease); pointer-events: none; }
+.site-header.is-scrolled:not(.is-open)::before { opacity: 1; }
+.site-header__brand, .site-header__toggle { position: relative; z-index: 2; }
+.site-header__brand { display: flex; align-items: center; gap: .55rem; font: 700 1.25rem Georgia, serif; text-decoration: none; color: #1f2a24; transition: color .4s; }
+/* Typographic logo: live text, no badge, border or background. Lobster (SIL OFL) is self-hosted. */
+@font-face { font-family: 'Lobster'; src: url('/fonts/lobster-latin-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+.site-header__wordmark { font: 400 clamp(2.1rem, 3.9vw, 3.7rem)/1 'Lobster', 'Brush Script MT', cursive; color: #e8792e; letter-spacing: .01em; white-space: nowrap; }
+@media (max-width: 400px) { .site-header__wordmark { font-size: 1.8rem; } }
+@media (max-width: 340px) { .site-header__wordmark { font-size: 1.5rem; } }
+/* logo sits in the exact centre of the bar; the menu button stays on the right */
+.site-header__brand { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.site-header__toggle { margin-left: auto; }
+
+
+.site-header__toggle { display: inline-flex; align-items: center; gap: .7rem; min-height: 44px; padding: 0 .25rem; border: 0; background: none; cursor: pointer; color: #1f2a24; font: 600 .85rem var(--font-sans, Arial, sans-serif); letter-spacing: .14em; text-transform: uppercase; transition: color .4s; }
+.site-header__toggle:hover { color: #e8661c; }
+.site-header__toggle:focus-visible, .menu-overlay a:focus-visible { outline: 2px solid #f2b632; outline-offset: 4px; }
+.site-header__toggle-label { display: grid; height: 1.2em; overflow: hidden; line-height: 1.2; }
+.site-header__toggle-label > span { grid-area: 1 / 1; transition: transform .45s var(--ease-premium, ease), opacity .3s; }
+.site-header__toggle-label > .is-hidden { transform: translateY(100%); opacity: 0; }
+.site-header__icon { position: relative; width: 22px; height: 14px; }
+.site-header__icon i { position: absolute; left: 0; right: 0; height: 2px; background: currentColor; transition: transform .4s var(--ease-premium, ease), top .4s; }
+.site-header__icon i:first-child { top: 2px; } .site-header__icon i:last-child { top: 10px; }
+.is-open .site-header__icon i:first-child { top: 6px; transform: rotate(45deg); }
+.is-open .site-header__icon i:last-child { top: 6px; transform: rotate(-45deg); }
+
+/* open state: header text flips to cream over the green overlay */
+.is-open .site-header__toggle { color: #fbf7ec; }
+.is-open .site-header__brand { color: #e8792e; }
+.is-open .site-header__toggle:hover { color: #f2b632; }
+
+.menu-overlay { position: fixed; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: center; height: var(--app-height, 100vh); padding: 6rem clamp(1.5rem, 6vw, 6rem) 4rem; background: #1f3d2f; color: #fbf7ec; overflow-y: auto; }
+.menu-overlay ul { list-style: none; margin: 0; padding: 0; }
+.menu-overlay__nav > ul { display: flex; flex-direction: column; gap: clamp(.4rem, 2vh, 1.2rem); }
+.mask { display: block; overflow: hidden; padding: .06em 0; }
+.mask > span { display: inline-block; }
+.menu-overlay a { display: inline-block; text-decoration: none; color: inherit; transition: color .3s, transform .4s var(--ease-premium, ease), letter-spacing .4s; }
+.menu-overlay__nav > ul > li > .mask a { font: clamp(2.4rem, 9vw, 6.5rem)/1.05 Georgia, serif; }
+.menu-overlay a:hover { color: #f2b632; transform: translateX(.35em); }
+.menu-overlay a.active { color: #f2b632; }
+/* nested group under Experience */
+.menu-overlay__sub { display: flex; gap: 1.6rem; margin: .4rem 0 .6rem .2rem !important; }
+.menu-overlay__sub a { font: clamp(1.1rem, 2.6vw, 1.7rem) var(--font-sans, Arial, sans-serif) !important; letter-spacing: .02em; opacity: .75; }
+.menu-overlay__sub a:hover, .menu-overlay__sub a.active { opacity: 1; }
+.menu-overlay__foot { position: absolute; left: clamp(1.5rem, 6vw, 6rem); bottom: 1.5rem; margin: 0; font: .85rem var(--font-sans, Arial, sans-serif); opacity: .6; }
+
+.skip-link { position: absolute; left: -999px; } .skip-link:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 300; }
+
+@media (max-height: 560px) { .menu-overlay { justify-content: flex-start; } .menu-overlay__foot { position: static; margin-top: 2rem; } }
+@media (prefers-reduced-motion: reduce) { .menu-overlay a { transition: color .2s; } }
