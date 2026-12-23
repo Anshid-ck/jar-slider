@@ -62,8 +62,10 @@ export default function FeaturedProduct({ jar = jars[0], showLink = true }) {
       spin.current.v = 1
       gsap.set(q('.feat__jar'), { yPercent: 55, scale: 0.7, rotate: 0 })
       gsap.set([q('.feat__side'), q('.feat__text')], { opacity: 0, y: 30 })
+      // Touch screens: a shorter pin and tighter scrub so the jar keeps pace with the finger (desktop keeps the slow cinematic feel).
+      const touch = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches
       gsap.timeline({
-        scrollTrigger: { trigger: root.current, start: 'top top', end: '+=140%', pin: true, scrub: 0.6 },
+        scrollTrigger: { trigger: root.current, start: 'top top', end: touch ? '+=70%' : '+=140%', pin: true, scrub: touch ? 0.15 : 0.6, invalidateOnRefresh: true },
       })
         .to(q('.feat__title'), { yPercent: -8, ease: 'none' }, 0)
         .to(q('.feat__jar'), { yPercent: 0, scale: 1, rotate: -7, ease: 'power2.out', duration: 1 }, 0)
