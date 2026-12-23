@@ -18,7 +18,7 @@ const END_SPIN = 0.075
 export default function FeaturedProduct({ jar = jars[0], showLink = true }) {
   const root = useRef(null)
   const canvasRef = useRef(null)
-  const spin = useRef({ v: 1 }) // label turns still to go: 1 = one full turn back, 0 = label facing front
+  const spin = useRef({ v: 1 + END_SPIN }) // label angle: starts exactly one full turn before the final centred position, so the label is already centred on the jar at first load
   const draw = useRef(() => {})
 
   // Wrap the label around the jar with the same renderer the hero slider uses.
@@ -59,7 +59,7 @@ export default function FeaturedProduct({ jar = jars[0], showLink = true }) {
     mm.add('(prefers-reduced-motion: reduce)', () => { spin.current.v = END_SPIN }) // static: label faces front
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       const q = gsap.utils.selector(root)
-      spin.current.v = 1
+      spin.current.v = 1 + END_SPIN
       gsap.set(q('.feat__jar'), { yPercent: 55, scale: 0.7, rotate: 0 })
       gsap.set([q('.feat__side'), q('.feat__text')], { opacity: 0, y: 30 })
       // Touch screens: a shorter pin and tighter scrub so the jar keeps pace with the finger (desktop keeps the slow cinematic feel).
