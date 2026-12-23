@@ -1,3 +1,7 @@
+/* Mobile: remove the browser's grey/blue tap rectangle on links, jars and buttons. Keyboard focus rings stay. */
+a, button, [role='button'], .jar-slider__item, .jar-slider__item * { -webkit-tap-highlight-color: transparent; }
+a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
+
 :root { --green:#1f3d2f; --gold:#f2b632; --cream:#fbf7ec; --ink:#1f2a24; }
 * { box-sizing: border-box; }
 body { margin:0; font:17px/1.55 Georgia,'Times New Roman',serif; color:var(--ink); background:#e6d3b3; }
