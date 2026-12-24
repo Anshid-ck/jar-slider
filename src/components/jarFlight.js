@@ -18,8 +18,9 @@ export function flyJar({ item, bg, go }) {
   const pic = img.cloneNode()
   pic.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:contain'
   jar.append(pic)
+  let copy = null
   if (canvas?.width) {
-    const copy = document.createElement('canvas')
+    copy = document.createElement('canvas')
     copy.width = canvas.width
     copy.height = canvas.height
     copy.getContext('2d').drawImage(canvas, 0, 0)
@@ -44,11 +45,13 @@ export function flyJar({ item, bg, go }) {
 
   gsap.timeline({ onComplete: () => {
     window.addEventListener(READY_EVENT, onReady, { once: true })
-    timer = window.setTimeout(cleanup, 2500) // safety: never leave the overlay stuck
+    timer = window.setTimeout(cleanup, 4000) // safety: never leave the overlay stuck (generous for slow mobile networks)
     go()
   } })
     .to(wash, { opacity: 1, duration: 0.7, ease: 'power1.inOut' }, 0)
     .to(jar, { ...target, duration: 0.9, ease: 'power3.inOut' }, 0)
+    // The hero label is caught mid-turn, the intro label faces front: fade the copy's label out on the way so the two never show together (no double label).
+    .to(copy || {}, copy ? { opacity: 0, duration: 0.45, ease: 'power1.in' } : { duration: 0 }, 0.1)
 }
 
 export const announceIntroReady = () => window.dispatchEvent(new Event(READY_EVENT))
