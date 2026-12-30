@@ -1,8 +1,9 @@
 import gsap from 'gsap'
 
 // Hero -> product intro hand-over. A fixed copy of the clicked jar (image + label canvas) flies to the
-// intro jar's starting spot while a product-coloured wash fades in; once the intro has drawn its label
-// (the 'jar-intro-ready' event) or a timeout passes, the overlay fades away.
+// intro jar's starting spot while a product-coloured wash fades in. The route change starts part-way through
+// the flight (under the wash), so the intro has time to build its label; the overlay only fades once BOTH the
+// flight has landed and the intro has drawn its label (the 'jar-intro-ready' event), or a safety timeout passes.
 const READY_EVENT = 'jar-intro-ready'
 
 export function flyJar({ item, bg, go }) {
@@ -36,22 +37,31 @@ export function flyJar({ item, bg, go }) {
   const w = h * (r.width / r.height)
   const target = { left: window.innerWidth / 2 - w / 2, top: vh * 0.44 + 0.55 * full - h / 2, width: w, height: h }
 
-  const cleanup = () => {
-    window.removeEventListener(READY_EVENT, onReady)
-    gsap.to([wash, jar], { opacity: 0, duration: 0.45, onComplete: () => { wash.remove(); jar.remove() } })
-  }
+  let landed = false
+  let ready = false
+  let done = false
   let timer = 0
-  const onReady = () => { window.clearTimeout(timer); window.setTimeout(cleanup, 150) }
 
-  gsap.timeline({ onComplete: () => {
-    window.addEventListener(READY_EVENT, onReady, { once: true })
-    timer = window.setTimeout(cleanup, 4000) // safety: never leave the overlay stuck (generous for slow mobile networks)
-    go()
-  } })
+  const cleanup = () => {
+    if (done) return
+    done = true
+    window.clearTimeout(timer)
+    window.removeEventListener(READY_EVENT, onReady)
+    // The hero label was caught mid-turn while the intro label faces front: drop the copy's label first so the two never show together.
+    if (copy) gsap.to(copy, { opacity: 0, duration: 0.2, ease: 'power1.out' })
+    gsap.to([wash, jar], { opacity: 0, duration: 0.45, delay: 0.1, onComplete: () => { wash.remove(); jar.remove() } })
+  }
+  const check = () => { if (landed && ready) window.setTimeout(cleanup, 120) }
+  const onReady = () => { ready = true; check() }
+
+  // Listen from the start: the intro can finish its label before the flight lands.
+  window.addEventListener(READY_EVENT, onReady)
+  timer = window.setTimeout(cleanup, 5000) // safety: never leave the overlay stuck on very slow phones
+
+  gsap.timeline({ onComplete: () => { landed = true; check() } })
     .to(wash, { opacity: 1, duration: 0.7, ease: 'power1.inOut' }, 0)
     .to(jar, { ...target, duration: 0.9, ease: 'power3.inOut' }, 0)
-    // The hero label is caught mid-turn, the intro label faces front: fade the copy's label out on the way so the two never show together (no double label).
-    .to(copy || {}, copy ? { opacity: 0, duration: 0.45, ease: 'power1.in' } : { duration: 0 }, 0.1)
+    .call(go, null, 0.6) // navigate under the (almost opaque) wash so the intro starts building its label earlier
 }
 
 export const announceIntroReady = () => window.dispatchEvent(new Event(READY_EVENT))
